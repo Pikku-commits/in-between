@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ede7fb"><title>In Between · Photos from video</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='27' font-size='30' fill='purple'%3E✦%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="cam" viewBox="0 0 32 32"><path d="M5 9h5l2-4h7l2 4h5q4 0 4 4v12q0 3-4 3H5q-3 0-3-3V12q0-3 3-3Z"/><circle cx="16" cy="18" r="6"/><path d="M24 13h1"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3 12C-3 4 7 0 12 7c5-7 15-3 9 5Z"/></symbol>
+</svg>
+<div id="scene"><canvas id="art" aria-hidden="true"></canvas></div>
+<header><div class="brand"><svg><use href="#cam"/></svg>In <i>Between</i></div>
+<nav><button id="guide">How it works</button><button id="privacy"><svg><use href="#lock"/></svg>Privacy</button></nav></header>
+<main>
+<section id="home">
+<div class="eyebrow">✦ &nbsp; VIDEO TO PHOTO &nbsp; ✦</div>
+<h1>In <i>Between</i></h1>
+<p class="tag">The photographs you never knew you had.</p>
+<div id="drop">
+<div class="frames" aria-hidden="true"><b></b><b></b><b><svg><use href="#cam"/></svg></b></div>
+<h2>Drop your videos here</h2>
+<p>Choose one or more clips to find candid photos.</p>
+<button class="primary" id="browse"><svg viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg>Choose videos</button>
+<small>MP4, MOV, WebM · Browser support varies</small>
+</div>
+<div id="options"><label><input type="checkbox" id="ai" checked> ✧ AI smile &amp; eye contact detection</label><button id="about" aria-label="About face detection">?</button></div>
+<button id="local"><svg><use href="#lock"/></svg> Your videos stay on this device</button>
+</section>
+<input type="file" multiple accept="video/*,.mov,.mp4,.m4v,.webm" id="files" hidden>
+<section id="album" hidden>
+<div class="row"><h2>Your <i>moments</i></h2><button id="add">＋ Add videos</button><button id="reset">Start over</button></div>
+<div id="loading" hidden><div class="row"><span id="status" role="status"></span><button id="stop">Stop</button></div><progress max="1" value="0"></progress></div>
+<div id="notice" role="status"></div>
+<div id="tools" hidden>
+<div id="tabs"></div>
+<div class="row"><select id="video" aria-label="Filter by video"></select>
+<select id="sort" aria-label="Sort photos"><option>Timeline</option><option>Best first</option></select>
+<label><input type="checkbox" id="similar"> Include similar</label><button id="select">Select visible</button></div>
+<p id="count"></p>
+</div>
+<div id="grid"></div><button id="more" hidden>Show more photos</button>
+<div id="basket" hidden><button id="favs">♥ 0</button><button id="clear">Clear</button><button id="zip" class="primary"><svg><use href="#down"/></svg>Download ZIP</button></div>
+</section></main>
+<dialog id="info"><button class="x" aria-label="Close">×</button><div id="copy"></div></dialog>
+<dialog id="viewer"><div class="row"><span id="caption"></span><button class="x" aria-label="Close preview">×</button></div>
+<div id="stage"><button id="prev" aria-label="Previous photo">‹</button><img id="photo" alt="Selected video frame"><button id="next" aria-label="Next photo">›</button></div>
+<div class="row controls"><button id="near">More like this</button><button id="like">♡ Save</button><button id="jpeg" class="primary">↓ JPEG</button></div>
+<div id="strip" hidden></div><div id="hint" role="status"></div></dialog>
+<dialog id="saving"><h2>Preparing photos</h2><p id="savingText"></p><progress max="1"></progress><button id="cancel">Cancel</button></dialog>
+<script src="landscape.js"></script><script src="zip.js"></script><script src="app.js"></script>
+</body></html>
